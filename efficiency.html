@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكفاءة</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* تخطيط المحاكاة */
+.simulation-container{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:80px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+/* دائرة النتيجة */
+.efficiency-circle{
+width:180px;
+height:180px;
+border-radius:50%;
+background:linear-gradient(135deg,#0f4c75,#3282b8);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:40px;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* صندوق الشرح */
+.lesson{
+text-align:center;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>درس الكفاءة</h1>
+
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="unit1.html">الوحدة الأولى</a>
+<a href="unit2.html">الوحدة الثانية</a>
+</nav>
+
+</header>
+
+<main>
+
+<section class="lesson">
+
+<h2>شرح الكفاءة</h2>
+
+<p>
+الكفاءة هي نسبة الطاقة المفيدة الناتجة من جهاز أو نظام إلى الطاقة الكلية التي يتم تزويده بها.
+تستخدم الكفاءة لمعرفة مدى قدرة الجهاز على تحويل الطاقة الداخلة إلى طاقة مفيدة.
+كلما زادت الكفاءة كان الجهاز أفضل في استغلال الطاقة وأقل فقداً لها.
+</p>
+
+<p>
+يتم التعبير عن الكفاءة عادة بالنسبة المئوية (%) ويتم حسابها باستخدام المعادلة التالية:
+</p>
+
+<p><strong>
+الكفاءة % = (الطاقة المفيدة ÷ الطاقة الكلية) × 100
+</strong></p>
+
+</section>
+
+<section class="simulation-container">
+
+<div>
+
+<h2>محاكاة حساب الكفاءة</h2>
+
+<label>أدخل الطاقة المفيدة (جول):</label><br>
+<input type="number" id="usefulEnergy"><br><br>
+
+<label>أدخل الطاقة الكلية (جول):</label><br>
+<input type="number" id="totalEnergy"><br><br>
+
+<button onclick="calculateEfficiency()">احسب الكفاءة</button>
+
+</div>
+
+<div class="efficiency-circle">
+<span id="efficiencyResult">0%</span>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<عمل الطلاب: عمر هشام و هاشم عبدالعزيز | تحت إشراف الأستاذ محمد عثمان</p>
+</footer>
+
+<script>
+
+function calculateEfficiency(){
+
+const useful = parseFloat(document.getElementById("usefulEnergy").value);
+const total = parseFloat(document.getElementById("totalEnergy").value);
+
+if(isNaN(useful) || isNaN(total) || total==0){
+document.getElementById("efficiencyResult").innerText="0%";
+return;
+}
+
+const efficiency = (useful/total)*100;
+
+document.getElementById("efficiencyResult").innerText = efficiency.toFixed(1)+"%";
+
+}
+
+</script>
+
+</body>
+</html>

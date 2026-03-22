@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس انعكاس الضوء مع المحاكاة</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    color: #1b263b;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #0f4c75;
+}
+/* بطاقة الدرس الرئيسية */
+.lesson-card {
+    background: linear-gradient(135deg, #0f4c75, #3282b8);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px auto;
+    width: 90%;
+    max-width: 500px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.lesson-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+/* الأقسام الفرعية */
+.sub-lessons {
+    display: none;
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* بطاقة كل قسم فرعي */
+.sub-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: scale(0.5) translateY(40px);
+    transition: all 0.3s;
+}
+.sub-card.show {
+    animation: cardAnimation 0.8s forwards;
+}
+@keyframes cardAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(40px);
+    }
+    60% {
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+.sub-card h3 { color: #0f4c75; margin-bottom: 10px; }
+.sub-card p { font-size: 0.95em; line-height: 1.4; }
+
+/* بطاقة المحاكاة */
+.simulation-card {
+    background: linear-gradient(135deg, #fca311, #ffdd94);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: #1b263b;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    margin-top: 30px;
+}
+#simCanvas {
+    background: #ffffff;
+    border: 2px solid #0f4c75;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+.sim-control { margin-top: 15px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>درس انعكاس الضوء</h1>
+
+<div class="lesson-card" id="mainLesson">
+    اضغط لعرض الأقسام الفرعية
+</div>
+
+<div class="sub-lessons" id="subLessons">
+    <div class="sub-card">
+        <h3>مفهوم انعكاس الضوء</h3>
+        <p>الأشعة الضوئية تنتقل في خطوط مستقيمة، وعند اصطدامها بسطح صلب ترتد بنفس زاوية السقوط. الانعكاس يحافظ على الطاقة ويمكن ملاحظته في المرايا.</p>
+    </div>
+    <div class="sub-card">
+        <h3>قانون الانعكاس</h3>
+        <p>زاوية السقوط = زاوية الانعكاس، وتقاس الزوايا بالنسبة للعمود العمودي على السطح العاكس. ينطبق على جميع الأسطح سواء كانت ملساء أو خشنة.</p>
+    </div>
+    <div class="sub-card">
+        <h3>خصائص الصورة</h3>
+        <p>في المرآة المستوية: الصورة وهمية ومساوية لحجم الجسم. في المرايا المقعرة: الصورة حقيقية أو وهمية حسب موقع الجسم. في المرايا المحدبة: الصورة وهمية وصغيرة لكنها توفر زاوية رؤية واسعة.</p>
+    </div>
+    <div class="sub-card">
+        <h3>أنواع الأسطح العاكسة</h3>
+        <p>الأسطح الملساء تعطي انعكاس منتظم مثل المرآة، والأسطح الخشنة تعطي انعكاس غير منتظم مثل الجدران المطلية.</p>
+    </div>
+</div>
+
+<div class="simulation-card">
+    محاكاة انعكاس الضوء والصورة
+    <canvas id="simCanvas" width="500" height="300"></canvas>
+    <div class="sim-control">
+        زاوية السقوط: 
+        <input type="range" id="angleSlider" min="0" max="80" value="30"> 
+        <span id="angleValue">30°</span>
+    </div>
+</div>
+
+<script>
+// إظهار الأقسام الفرعية مع الأنيميشن
+const mainLesson = document.getElementById('mainLesson');
+const subLessons = document.getElementById('subLessons');
+
+mainLesson.addEventListener('click', () => {
+    if(subLessons.style.display === "grid"){
+        subLessons.style.display = "none";
+        document.querySelectorAll('.sub-card').forEach(card => card.classList.remove('show'));
+    } else {
+        subLessons.style.display = "grid";
+        const cards = document.querySelectorAll('.sub-card');
+        cards.forEach((card,index)=>{
+            setTimeout(()=>{ card.classList.add('show'); }, index*400);
+        });
+        subLessons.scrollIntoView({behavior:"smooth"});
+    }
+});
+
+// محاكاة الانعكاس
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+const slider = document.getElementById('angleSlider');
+const angleValue = document.getElementById('angleValue');
+
+function drawSimulation(angle) {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const mirrorX = 250;
+    const mirrorY = 200;
+    const mirrorLength = 200;
+    const lineLength = 100;
+    const rad = angle * Math.PI / 180;
+
+    // رسم المرآة
+    ctx.strokeStyle = "#0f4c75";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(mirrorX - mirrorLength/2, mirrorY);
+    ctx.lineTo(mirrorX + mirrorLength/2, mirrorY);
+    ctx.stroke();
+
+    // العمود العمودي
+    ctx.strokeStyle = "#ff0000";
+    ctx.setLineDash([5,5]);
+    ctx.beginPath();
+    ctx.moveTo(mirrorX, mirrorY - 120);
+    ctx.lineTo(mirrorX, mirrorY + 50);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // شعاع السقوط
+    ctx.strokeStyle = "#0f4c75";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const startX = mirrorX - lineLength * Math.sin(rad);
+    const startY = mirrorY - lineLength * Math.cos(rad);
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(mirrorX, mirrorY);
+    ctx.stroke();
+
+    // شعاع الانعكاس
+    ctx.strokeStyle = "#3282b8";
+    ctx.beginPath();
+    ctx.moveTo(mirrorX, mirrorY);
+    const reflX = mirrorX + lineLength * Math.sin(rad);
+    const reflY = mirrorY - lineLength * Math.cos(rad);
+    ctx.lineTo(reflX, reflY);
+    ctx.stroke();
+
+    // صورة افتراضية
+    ctx.strokeStyle = "#ffaa00";
+    ctx.setLineDash([3,3]);
+    ctx.beginPath();
+    const imgX = mirrorX - (startX - mirrorX);
+    const imgY = mirrorY - (startY - mirrorY);
+    ctx.moveTo(imgX, imgY);
+    ctx.lineTo(reflX, reflY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+}
+
+slider.addEventListener('input', () => {
+    const angle = parseInt(slider.value);
+    angleValue.innerText = angle + "°";
+    drawSimulation(angle);
+});
+
+// رسم أول مرة
+drawSimulation(parseInt(slider.value));
+</script>
+
+</body>
+</html>
+<footer>
+    <p>عمل الطلاب: عمر هشام و هاشم عبدالعزيز | تحت إشراف الأستاذ محمد عثمان</p>
+</footer>

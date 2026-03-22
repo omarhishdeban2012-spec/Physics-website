@@ -1,0 +1,238 @@
+/* Reset basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body */
+body {
+    background: linear-gradient(135deg, #f0f4f8, #cfe0e8);
+    color: #1b263b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: #1b263b;
+    color: #f0f4f8;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 2em;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* Nav links */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+nav a {
+    padding: 8px 15px;
+    color: #f0f4f8;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.4s;
+    background: rgba(255,255,255,0.1);
+}
+
+nav a:hover {
+    background: #f0f4f8;
+    color: #1b263b;
+    transform: scale(1.1);
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 25px 20px;
+}
+
+/* Welcome section */
+.welcome h2 {
+    font-size: 1.6em;
+    text-align: center;
+    margin: 50px 0 15px 0;
+    animation: fadeInUp 1.5s ease forwards;
+    opacity: 0;
+}
+
+/* Course info */
+.course-info {
+    text-align: center;
+    font-size: 1.5em;
+    color: #0f4c75;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+    animation: fadeInUp 2s ease forwards;
+    opacity: 0;
+}
+
+/* Grid for cards (Energy, Sun, etc.) */
+.energy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.energy-card, .sun-card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.4s;
+    transform: translateY(30px);
+    opacity: 0;
+}
+
+.sun-card {
+    background: linear-gradient(135deg, #ffdd94, #fca311);
+}
+
+.energy-card h3, .sun-card h3 {
+    margin-bottom: 15px;
+    color: #0f4c75;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+.energy-card p, .sun-card p {
+    font-size: 0.95em;
+    margin-bottom: 8px;
+}
+
+.energy-card:hover, .sun-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Units grid under welcome */
+.unit-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.unit-card {
+    background: linear-gradient(135deg, #0f4c75, #3282b8);
+    color: #ffffff;
+    padding: 40px 60px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.unit-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer {
+    background: #1b263b;
+    color: #f0f4f8;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 15px 15px 0 0;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% {opacity: 0; transform: translateY(20px);}
+    100% {opacity: 1; transform: translateY(0);}
+}
+/* إزالة الخط تحت الروابط في كروت الطاقة */
+.energy-card, .sun-card {
+    text-decoration: none; /* إزالة الخط */
+    color: inherit; /* للحفاظ على لون النص */
+}
+/* التصميم العام */
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 20px;
+}
+
+/* درس رئيسي */
+.lesson-card {
+    background: linear-gradient(135deg, #0f4c75, #3282b8);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.lesson-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.lesson-subtitle {
+    font-size: 0.9em;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+/* الأقسام الفرعية */
+.sub-lessons {
+    display: none;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* بطاقة فرعية */
+.sub-card {
+    background: white;
+    padding: 15px 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sub-card h4 {
+    color: #0f4c75;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.sub-card p {
+    font-size: 0.95em;
+    color: #333;
+}
+
+.sub-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
